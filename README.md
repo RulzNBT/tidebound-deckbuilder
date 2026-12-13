@@ -7,10 +7,13 @@
 Built for the [make.fun bounty: Make the best roguelike deckbuilder game](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
 
 You are the keeper of a lighthouse the sea swallowed a century ago.
-Climb 11 branching floors — battles, elites, rests, shops, strange
-events — chain your cards into **COMBO** bursts, read every sea
-monster's telegraphed intent, and relight the lamp by sinking the
-**Mother of the Drowned Light**.
+Pick 1 of **3 keepers** (Keeper / Diver / Warden — different HP, decks
+and passives), set **Ascension 0–5**, then climb 11 branching floors —
+battles, elites, rests, shops, strange events — chain your cards into
+**COMBO** bursts, read every sea monster's telegraphed intent, and
+relight the lamp by sinking the **Mother of the Drowned Light**, who
+enrages into **PHASE 2** below half HP. Runs auto-save on the map:
+**Continue** and **Daily Seed** live on the title screen.
 
 ## Play
 
@@ -24,17 +27,22 @@ in desktop Chrome. No network, no build step, no dependencies.
 
 ## What's inside
 
-- 36 original cards with upgrades, 5 rarities of glow, Powers/stances
-- 10 sea creatures + 2 elites + a summoning, telegraphing boss
+- **80 original cards** with upgrades: soak payoff, 0-cost combo
+  cantrips, Block/**Thorns**, Powers/stances, gold & draw engines
+- **30 foes**: 24 sea creatures + 5 elites + a summoning, telegraphing
+  boss with a PHASE 2 enrage; tiered encounter pools per floor
+- **3 playable keepers** with distinct decks/passives, **Ascension 0–5**
 - COMBO chain: every 3rd card in a turn fires a TIDE BURST
-- Soaked / Weak / Vulnerable / Strength / Block status system
-- 12 relics with real effects, 3-slot potion belt, gold economy
-- Branching 11-floor map, card rewards (1 of 3), rest, shop, events
-- Synthesized WebAudio sound, seeded RNG, victory/defeat statistics
+- Soaked / Weak / Vulnerable / Strength / Block / Thorns statuses
+- **30 relics** with real effects, **10 potions**, 3-slot belt, gold economy
+- Branching 11-floor map, card rewards (1 of 3), rest, shop with card
+  removal, **12 events**, treasure rooms
+- Save-and-continue (localStorage), Daily Seed, seeded RNG (`?seed=`)
+- Synthesized WebAudio sound, victory/defeat statistics
 
 ## Structure
 
-`game/src/` — one job per file: `rng`, `cards`, `enemies`, `relics`,
+`game/src/` — one job per file: `rng`, `heroes`, `cards`, `enemies`, `relics`,
 `potions`, `map-gen`, `battle`, `run-state`, `rewards`, `events`,
 `shop`, `flow`, `art`, `audio`, `render-*`, `scenes`, `main`.
 

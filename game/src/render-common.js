@@ -16,6 +16,7 @@ export function hudHtml(run) {
     <span class="hud-pill gold">🪙 ${run.gold}</span>
     <span class="hud-pill">🗼 Floor ${Math.max(1, run.floor)}/11</span>
     <span class="hud-pill">🃏 Deck ${run.deck.length}</span>
+    <span class="hud-pill">${run.hero === 'diver' ? '🤿 Diver' : run.hero === 'warden' ? '🛡️ Warden' : '🏮 Keeper'}${run.ascension ? ` · ⬆A${run.ascension}` : ''}</span>
     <span class="relic-row">${relics}</span>
     <span class="spacer"></span>
     <button data-action="deck">Deck (D)</button>
@@ -47,6 +48,7 @@ export function hpBarHtml(hp, maxHp, cls = '') {
 export function statusChipsHtml(unit, isKeeper = false) {
   const chips = [];
   if (unit.block > 0) chips.push(`<span class="status-chip block">🛡 Block ${unit.block}</span>`);
+  if (unit.thorns > 0) chips.push(`<span class="status-chip thorns">🌵 Thorns ${unit.thorns}</span>`);
   if (unit.strength > 0) chips.push(`<span class="status-chip strength">💪 Strength +${unit.strength}</span>`);
   if (unit.weak > 0) chips.push(`<span class="status-chip weak">⬇ Weak ${unit.weak}</span>`);
   if (unit.vuln > 0) chips.push(`<span class="status-chip vuln">🎯 Vulnerable ${unit.vuln}</span>`);

@@ -1,24 +1,31 @@
-// Non-battle screens: title, card reward, rest, shop, event,
-// treasure and the victory / defeat summary with run statistics.
+// Non-battle screens: title (hero + ascension select), card reward,
+// rest, shop, event, treasure and the victory / defeat summary.
 
 import { cardHtml } from './render-common.js';
 import { RELIC_BY_ID } from './relics.js';
 import { POTION_BY_ID } from './potions.js';
 import { REMOVE_PRICE } from './shop.js';
+import { HEROES } from './heroes.js';
 
 export function titleHtml(run) {
+  const heroes = HEROES.map((h) => `
+    <div class="hero-card ${run.hero === h.id ? 'selected' : ''}" data-action="pick-hero" data-id="${h.id}">
+      <div class="hg">${h.glyph}</div><h3>${h.name}</h3>
+      <div class="hstats">❤️ ${h.hp} HP · 🪙 ${h.gold} · 🃏 ${h.deck.length} cards</div>
+      <p>${h.blurb}</p><div class="hpassive">⭐ ${h.passive}</div>
+    </div>`).join('');
   return `
   <div class="screen title-screen">
     <div class="game-title">TIDEBOUND</div>
-    <div class="game-subtitle">🌊 A roguelike deckbuilder in a sunken lighthouse 🏮</div>
-    <div class="feature-row">
-      <div class="feature-card"><div class="big">🃏</div><h3>36 Cards + Upgrades</h3><p>Chain cards into COMBO bursts. Soak, weaken and crack sea monsters open.</p></div>
-      <div class="feature-card"><div class="big">🗺️</div><h3>11-Floor Climb</h3><p>Branching map: battles, elites, rests, shops, events — boss at the lamp.</p></div>
-      <div class="feature-card"><div class="big">🐋</div><h3>Read the Intent</h3><p>Every enemy telegraphs its next move. Plan, block, burst. Potions &amp; 12 relics.</p></div>
-      <div class="feature-card"><div class="big">🎲</div><h3>Every Run Differs</h3><p>Seeded maps and drafts: what you draw decides how the climb goes.</p></div>
+    <div class="game-subtitle">🌊 Roguelike deckbuilder of the sunken lighthouse — 80 cards · 30 foes · 30 relics · 12 events 🏮</div>
+    <div class="hero-row">${heroes}</div>
+    <div class="title-controls">
+      <button class="panel-btn" data-action="asc-cycle">⬆ ASCENSION ${run.ascension || 0}/5 ${run.ascension ? `(foes +${run.ascension * 8}% HP, gold +${run.ascension * 10}%)` : '(tap to raise)'}</button>
+      <button class="panel-btn" data-action="daily-run">📅 DAILY SEED</button>
+      ${run.hasSave ? '<button class="panel-btn" data-action="continue-run">💾 CONTINUE SAVED CLIMB</button>' : ''}
     </div>
     <button class="big-btn" data-action="start-run">▶ START THE CLIMB</button>
-    <div class="title-note">Mouse + keyboard · 1–5 play cards · Space ends turn · D views deck · Seed ${run.seed}</div>
+    <div class="title-note">11 floors · elites, shops, rests, events, boss with PHASE 2 · Mouse + keyboard · 1–9 play cards · Space ends turn · D deck · Seed ${run.seed}</div>
   </div>`;
 }
 

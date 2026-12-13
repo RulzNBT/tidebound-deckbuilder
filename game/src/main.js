@@ -9,7 +9,7 @@ import {
   titleHtml, rewardHtml, restHtml, shopHtml, eventHtml,
   treasureHtml, endHtml, deckOverlayHtml,
 } from './render-screens.js';
-import { createRun } from './run-state.js';
+import { createRun, saveRun, hasSave, loadRun, clearSave } from './run-state.js';
 import { seedFromText } from './rng.js';
 import { playCard, endTurn, usePotion } from './battle.js';
 import {
@@ -27,6 +27,7 @@ const scene = params.get('scene');
 if (scene) document.body.classList.add('scene');
 
 let run = scene ? stageScene(scene, seed) : createRun(seed);
+if (!scene) run.hasSave = hasSave();
 let showDeck = false;
 let toast = '';
 let toastTimer = null;
@@ -56,6 +57,8 @@ function screenHtml() {
 }
 
 function render() {
+  if (!scene && run.screen === 'map') saveRun(run);
+  if (!scene && run.screen === 'end') clearSave();
   stage.innerHTML = backdropSvg() + bubblesHtml() + hudHtml(run) + screenHtml()
     + (toast ? `<div class="toast">${toast}</div>` : '')
     + (showDeck ? deckOverlayHtml(run) : '');
@@ -77,8 +80,34 @@ function settleBattle() {
 }
 
 const actions = {
-  'start-run': () => { sfx.click(); run.screen = 'map'; },
-  'new-run': () => { run = createRun((Date.now() % 1000000007) + 7); showDeck = false; },
+  'start-run': () => { sfx.click(); run.screen = 'map'; saveRun(run); },
+  'pick-hero': (el) => {
+    sfx.click();
+    const keepSave = run.hasSave;
+    run = createRun(run.seed, { hero: el.dataset.id, ascension: run.ascension });
+    run.hasSave = keepSave;
+  },
+  'asc-cycle': () => {
+    sfx.click();
+    const keepSave = run.hasSave;
+    run = createRun(run.seed, { hero: run.hero, ascension: ((run.ascension || 0) + 1) % 6 });
+    run.hasSave = keepSave;
+  },
+  'daily-run': () => {
+    sfx.click();
+    const d = new Date();
+    const dailySeed = seedFromText(`tidebound-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`);
+    const keepSave = run.hasSave;
+    run = createRun(dailySeed, { hero: run.hero, ascension: run.ascension });
+    run.hasSave = keepSave;
+    run.screen = 'map';
+    saveRun(run);
+  },
+  'continue-run': () => {
+    const loaded = loadRun();
+    if (loaded) { run = loaded; sfx.click(); }
+  },
+  'new-run': () => { clearSave(); run = createRun((Date.now() % 1000000007) + 7, { hero: run.hero, ascension: run.ascension }); showDeck = false; },
   'map-node': (el) => { sfx.click(); enterNode(run, run.map.byId[el.dataset.id]); },
   'target': (el) => {
     if (run.battle) { run.battle.targetUid = el.dataset.uid; sfx.click(); }
@@ -97,7 +126,7 @@ const actions = {
   'shop-relic': () => { if (shopBuyRelic(run)) sfx.coin(); },
   'shop-potion': (el) => { if (shopBuyPotion(run, Number(el.dataset.index))) sfx.coin(); },
   'shop-remove': () => { if (shopRemoveCard(run)) sfx.click(); },
-  'to-map': () => { sfx.click(); run.screen = 'map'; },
+  'to-map': () => { sfx.click(); run.screen = 'map'; saveRun(run); },
   'event-choice': (el) => { sfx.click(); chooseEvent(run, Number(el.dataset.index)); },
   'treasure-take': () => { sfx.coin(); takeTreasure(run); },
   'deck': () => { showDeck = !showDeck; sfx.click(); },

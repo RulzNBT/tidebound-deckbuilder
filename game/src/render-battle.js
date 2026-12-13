@@ -84,9 +84,9 @@ export function battleHtml(run) {
     ${comboHtml(battle)}
     <div class="keeper-zone">
       ${keeperSvg()}
-      <span class="name-plate">🏮 THE KEEPER</span>
+      <span class="name-plate">${run.hero === 'diver' ? '🤿 THE DIVER' : run.hero === 'warden' ? '🛡️ THE WARDEN' : '🏮 THE KEEPER'}</span>
       ${hpBarHtml(run.hp, run.maxHp, 'keeper')}
-      ${statusChipsHtml({ block: battle.block, strength: battle.strength, weak: battle.weak, powers: battle.powers }, true)}
+      ${statusChipsHtml({ block: battle.block, thorns: battle.thorns, strength: battle.strength, weak: battle.weak, powers: battle.powers }, true)}
     </div>
     <div class="enemies-zone">${battle.enemies.map((e) => enemyHtml(run, battle, e)).join('')}</div>
     <div class="battle-log">${log}</div>

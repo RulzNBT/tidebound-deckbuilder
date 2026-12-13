@@ -1,4 +1,4 @@
-// The card pool: 36 original cards for the lighthouse keeper's deck.
+// The card pool: 80 original cards for the lighthouse keeper's deck.
 // Each card is plain data; battle.js interprets the effect fields.
 //   dmg/hits   attack damage per hit      block   shield gained
 //   draw       cards drawn                energy  energy refunded
@@ -51,6 +51,52 @@ export const CARDS = [
   C('glass-harpoon', 'Glass Harpoon', 1, 'Attack', 'rare', '🗡️', 'Deal 12 damage. Draw 2 cards. Exhaust.', { dmg: 12, draw: 2, exhaust: true }, { dmg: 17, draw: 3, text: 'Deal 17 damage. Draw 3 cards. Exhaust.' }),
   C('moonlit-net', 'Moonlit Net', 2, 'Skill', 'rare', '🌙', 'Gain 10 Block. Apply 2 Vulnerable to ALL.', { block: 10, vuln: 2, all: true }, { block: 15, vuln: 3, text: 'Gain 15 Block. Apply 3 Vulnerable to ALL.' }),
   C('drown-the-dark', 'Drown the Dark', 2, 'Attack', 'rare', '⚡', 'Deal 10 damage. Double vs Soaked enemies.', { dmg: 10, doubleSoaked: true }, { dmg: 14, text: 'Deal 14 damage. Double vs Soaked enemies.' }),
+
+  // ---- v3 expansion: soak / combo / thorns / engine archetypes ----
+  C('barnacle-jab', 'Barnacle Jab', 1, 'Attack', 'common', '🦪', 'Deal 6 damage. Gain 5 Block.', { dmg: 6, block: 5 }, { dmg: 9, block: 8, text: 'Deal 9 damage. Gain 8 Block.' }),
+  C('salt-spray', 'Salt Spray', 0, 'Skill', 'common', '🧂', 'Apply 2 Soaked.', { soaked: 2 }, { soaked: 3, text: 'Apply 3 Soaked.' }),
+  C('oar-swing', 'Oar Swing', 1, 'Attack', 'common', '🚣', 'Deal 8 damage. Draw 1 card.', { dmg: 8, draw: 1 }, { dmg: 11, text: 'Deal 11 damage. Draw 1 card.' }),
+  C('tide-pool', 'Tide Pool', 1, 'Skill', 'common', '🪣', 'Gain 7 Block. Heal 3 HP.', { block: 7, heal: 3 }, { block: 10, heal: 5, text: 'Gain 10 Block. Heal 5 HP.' }),
+  C('kelp-wrap', 'Kelp Wrap', 1, 'Skill', 'common', '🌿', 'Gain 6 Block. Apply 1 Weak.', { block: 6, weak: 1 }, { block: 9, weak: 2, text: 'Gain 9 Block. Apply 2 Weak.' }),
+  C('pearl-toss', 'Pearl Toss', 0, 'Attack', 'common', '🦪', 'Deal 3 damage. Gain 6 gold.', { dmg: 3, gold: 6 }, { dmg: 5, gold: 10, text: 'Deal 5 damage. Gain 10 gold.' }),
+  C('fog-step', 'Fog Step', 0, 'Skill', 'common', '🌫️', 'Gain 4 Block. Draw 1 card.', { block: 4, draw: 1 }, { block: 7, text: 'Gain 7 Block. Draw 1 card.' }),
+  C('crab-claw', 'Crab Claw', 1, 'Attack', 'common', '🦀', 'Deal 5 damage twice.', { dmg: 5, hits: 2 }, { dmg: 7, text: 'Deal 7 damage twice.' }),
+  C('wave-reader', 'Wave Reader', 1, 'Skill', 'common', '🔭', 'Draw 2 cards. Apply 1 Soaked.', { draw: 2, soaked: 1 }, { draw: 3, text: 'Draw 3 cards. Apply 1 Soaked.' }),
+  C('buoy-bash', 'Buoy Bash', 2, 'Attack', 'common', '🛟', 'Deal 13 damage. Gain 6 Block.', { dmg: 13, block: 6 }, { dmg: 17, block: 9, text: 'Deal 17 damage. Gain 9 Block.' }),
+  C('drip-feed', 'Drip Feed', 0, 'Skill', 'common', '💧', 'Gain 1 Energy. Exhaust.', { energy: 1, exhaust: true }, { energy: 1, draw: 1, text: 'Gain 1 Energy. Draw 1 card. Exhaust.' }),
+  C('shell-wall', 'Shell Wall', 1, 'Skill', 'common', '🐚', 'Gain 7 Block and 2 Thorns.', { block: 7, thorns: 2 }, { block: 10, thorns: 3, text: 'Gain 10 Block and 3 Thorns.' }),
+  C('gull-feather', 'Gull Feather', 0, 'Skill', 'common', '🪶', 'Draw 1 card. Gain 2 Block.', { draw: 1, block: 2 }, { draw: 2, text: 'Draw 2 cards. Gain 2 Block.' }),
+  C('brine-bucket', 'Brine Bucket', 1, 'Skill', 'common', '🪣', 'Apply 2 Soaked to ALL enemies.', { soaked: 2, all: true }, { soaked: 3, text: 'Apply 3 Soaked to ALL enemies.' }),
+  C('anchor-chain', 'Anchor Chain', 1, 'Skill', 'common', '⛓️', 'Apply 1 Weak and 1 Vulnerable.', { weak: 1, vuln: 1 }, { weak: 2, vuln: 2, text: 'Apply 2 Weak and 2 Vulnerable.' }),
+  C('lantern-flare', 'Lantern Flare', 1, 'Attack', 'common', '🏮', 'Deal 7 damage to ALL enemies.', { dmg: 7, all: true }, { dmg: 10, text: 'Deal 10 damage to ALL enemies.' }),
+  C('riptide-blade', 'Riptide Blade', 1, 'Attack', 'uncommon', '🗡️', 'Deal 5 damage. +3 per Soaked on target.', { dmg: 5, soakedBonus: 3 }, { dmg: 7, soakedBonus: 5, text: 'Deal 7 damage. +5 per Soaked on target.' }),
+  C('drowned-bell', 'Drowned Bell', 2, 'Attack', 'uncommon', '🔔', 'Deal 9 damage to ALL. Apply 2 Weak to all.', { dmg: 9, all: true, weak: 2 }, { dmg: 13, weak: 3, text: 'Deal 13 damage to ALL. Apply 3 Weak to all.' }),
+  C('coral-spikes', 'Coral Spikes', 1, 'Skill', 'uncommon', '🪸', 'Gain 8 Block and 4 Thorns.', { block: 8, thorns: 4 }, { block: 11, thorns: 6, text: 'Gain 11 Block and 6 Thorns.' }),
+  C('storm-ledger', 'Storm Ledger', 1, 'Skill', 'uncommon', '📒', 'Draw 2 cards. Gain 12 gold.', { draw: 2, gold: 12 }, { draw: 3, gold: 18, text: 'Draw 3 cards. Gain 18 gold.' }),
+  C('pressure-jet', 'Pressure Jet', 2, 'Attack', 'uncommon', '💦', 'Deal 12 damage. +5 per Soaked on target.', { dmg: 12, soakedBonus: 5 }, { dmg: 16, soakedBonus: 7, text: 'Deal 16 damage. +7 per Soaked on target.' }),
+  C('moon-tide', 'Moon Tide', 0, 'Skill', 'uncommon', '🌙', 'Gain 1 Energy. Draw 2 cards. Exhaust.', { energy: 1, draw: 2, exhaust: true }, { energy: 2, text: 'Gain 2 Energy. Draw 2 cards. Exhaust.' }),
+  C('reef-sentinel', 'Reef Sentinel', 1, 'Power', 'uncommon', '🗿', 'POWER: Gain 4 Block at turn start.', { power: 'Reef Sentinel', blockAura: 4 }, { blockAura: 6, text: 'POWER: Gain 6 Block at turn start.' }),
+  C('thorn-reef', 'Thorn Reef', 1, 'Power', 'uncommon', '🌵', 'POWER: Gain 3 Thorns at turn start.', { power: 'Thorn Reef', thornsAura: 3 }, { thornsAura: 5, text: 'POWER: Gain 5 Thorns at turn start.' }),
+  C('deep-current', 'Deep Current', 2, 'Power', 'uncommon', '🌊', 'POWER: Draw 1 extra card each turn.', { power: 'Deep Current', drawAura: 1 }, { cost: 1, text: 'POWER: Draw 1 extra card each turn.' }),
+  C('kraken-eye', 'Kraken Eye', 1, 'Skill', 'uncommon', '👁️', 'Apply 2 Vulnerable to ALL. Draw 1 card.', { vuln: 2, all: true, draw: 1 }, { vuln: 3, text: 'Apply 3 Vulnerable to ALL. Draw 1 card.' }),
+  C('whirlwind-oars', 'Whirlwind Oars', 2, 'Attack', 'uncommon', '🚣', 'Deal 5 damage to ALL enemies twice.', { dmg: 5, hits: 2, all: true }, { dmg: 7, text: 'Deal 7 damage to ALL enemies twice.' }),
+  C('saltstorm', 'Saltstorm', 2, 'Skill', 'uncommon', '🧂', 'Apply 3 Soaked and 1 Vulnerable to ALL.', { soaked: 3, vuln: 1, all: true }, { soaked: 4, vuln: 2, text: 'Apply 4 Soaked and 2 Vulnerable to ALL.' }),
+  C('keeper-stance', "Keeper's Stance", 1, 'Power', 'uncommon', '🧍', 'POWER: Gain 1 Strength each turn.', { power: "Keeper's Stance", strengthAura: 1 }, { cost: 0, text: 'POWER: Gain 1 Strength each turn.' }),
+  C('glass-eel', 'Glass Eel', 0, 'Attack', 'uncommon', '🐍', 'Deal 6 damage. Draw 1 card. Exhaust.', { dmg: 6, draw: 1, exhaust: true }, { dmg: 9, draw: 2, text: 'Deal 9 damage. Draw 2 cards. Exhaust.' }),
+  C('treasure-map', 'Treasure Map', 1, 'Skill', 'uncommon', '🗺️', 'Gain 25 gold. Draw 1 card. Exhaust.', { gold: 25, draw: 1, exhaust: true }, { gold: 40, text: 'Gain 40 gold. Draw 1 card. Exhaust.' }),
+  C('iron-tide', 'Iron Tide', 2, 'Skill', 'uncommon', '⚓', 'Gain 12 Block and 1 Strength.', { block: 12, strength: 1 }, { block: 16, strength: 2, text: 'Gain 16 Block and 2 Strength.' }),
+  C('siren-verse', 'Siren Verse', 1, 'Skill', 'uncommon', '🎶', 'Apply 2 Weak to ALL. Heal 4 HP.', { weak: 2, all: true, heal: 4 }, { weak: 3, heal: 7, text: 'Apply 3 Weak to ALL. Heal 7 HP.' }),
+  C('abyssal-gaze', 'Abyssal Gaze', 1, 'Attack', 'uncommon', '🕳️', 'Deal 8 damage. Double vs Soaked enemies.', { dmg: 8, doubleSoaked: true }, { dmg: 11, text: 'Deal 11 damage. Double vs Soaked enemies.' }),
+  C('mother-pearl', 'Mother Pearl', 2, 'Power', 'rare', '🦪', 'POWER: Combo bonus also gains 6 Block.', { power: 'Mother Pearl', comboBlock: 6 }, { comboBlock: 10, text: 'POWER: Combo bonus also gains 10 Block.' }),
+  C('leviathan-heart', 'Leviathan Heart', 2, 'Power', 'rare', '💙', 'POWER: Heal 2 HP and gain 4 Block each turn.', { power: 'Leviathan Heart', regen: 2, blockAura: 4 }, { regen: 4, blockAura: 6, text: 'POWER: Heal 4 HP and gain 6 Block each turn.' }),
+  C('eclipse-lantern', 'Eclipse Lantern', 3, 'Attack', 'rare', '🌑', 'Deal 24 damage to ALL. Apply 2 Weak to all.', { dmg: 24, all: true, weak: 2 }, { dmg: 32, weak: 3, text: 'Deal 32 damage to ALL. Apply 3 Weak to all.' }),
+  C('crown-of-tides', 'Crown of Tides', 2, 'Power', 'rare', '👑', 'POWER: +1 Energy and +1 Strength each turn.', { power: 'Crown of Tides', energyAura: 1, strengthAura: 1 }, { cost: 1, text: 'POWER: +1 Energy and +1 Strength each turn.' }),
+  C('final-bell', 'The Final Bell', 2, 'Skill', 'rare', '🔔', 'Apply 3 Weak and 3 Vulnerable to ALL.', { weak: 3, vuln: 3, all: true }, { weak: 4, vuln: 4, text: 'Apply 4 Weak and 4 Vulnerable to ALL.' }),
+  C('golden-whale', 'Golden Whale', 2, 'Skill', 'rare', '🐳', 'Gain 40 gold. Heal 10 HP. Draw 2 cards.', { gold: 40, heal: 10, draw: 2 }, { gold: 60, heal: 14, text: 'Gain 60 gold. Heal 14 HP. Draw 2 cards.' }),
+  C('storm-crown', 'Storm Crown', 3, 'Attack', 'rare', '⛈️', 'Deal 9 damage to ALL enemies 3 times.', { dmg: 9, hits: 3, all: true }, { dmg: 12, text: 'Deal 12 damage to ALL enemies 3 times.' }),
+  C('reef-king', 'Reef King', 2, 'Skill', 'rare', '🦁', 'Gain 16 Block, 6 Thorns and 1 Strength.', { block: 16, thorns: 6, strength: 1 }, { block: 22, thorns: 9, strength: 2, text: 'Gain 22 Block, 9 Thorns and 2 Strength.' }),
+  C('drown-the-moon', 'Drown the Moon', 3, 'Attack', 'rare', '🌕', 'Deal 18 damage. Double vs Soaked. Draw 2 cards.', { dmg: 18, doubleSoaked: true, draw: 2 }, { dmg: 24, draw: 3, text: 'Deal 24 damage. Double vs Soaked. Draw 3 cards.' }),
+  C('eternal-tide', 'Eternal Tide', 2, 'Power', 'rare', '♾️', 'POWER: Combo double damage. Soak ALL each turn.', { power: 'Eternal Tide', comboDouble: true, tideAura: 1 }, { cost: 1, tideAura: 2, text: 'POWER: Combo double damage. Soak ALL 2 each turn.' }),
   C('eternal-flame', 'Eternal Flame', 2, 'Power', 'rare', '🔥', 'POWER: Combo bonus deals double damage.', { power: 'Eternal Flame', comboDouble: true }, { cost: 1, text: 'POWER: Combo bonus deals double damage.' }),
 ];
 

@@ -73,7 +73,7 @@ export function takeRewardCard(run, index) {
 }
 
 export function restHeal(run) {
-  healKeeper(run, Math.round(run.maxHp * 0.3));
+  healKeeper(run, Math.round(run.maxHp * 0.3) + (run.relics.includes('star-chart') ? 10 : 0));
   if (run.relics.includes('moon-chart')) upgradeRandomCard(run);
   run.screen = 'map';
   run.message = 'You rest by the lantern fire.';

@@ -35,7 +35,7 @@ export function currentIntent(enemy) {
 
 export function createBattle(run, enemyIds, kind) {
   const rng = run.rng;
-  const floorScale = 1 + (run.floor - 1) * 0.055;
+  const floorScale = (1 + (run.floor - 1) * 0.055) * (1 + (run.ascension || 0) * 0.08);
   const battle = {
     kind,
     enemies: enemyIds.map((id) => makeEnemy(id, rng, kind === 'boss' ? 1 : floorScale)),
@@ -45,7 +45,10 @@ export function createBattle(run, enemyIds, kind) {
     exhaustPile: [],
     energy: BASE_ENERGY,
     maxEnergy: BASE_ENERGY,
-    block: run.relics.includes('brass-key') ? 6 : 0,
+    block: (run.relics.includes('brass-key') ? 6 : 0)
+      + (run.relics.includes('kelp-mantle') ? 4 : 0)
+      + (run.hero === 'warden' ? 8 : 0),
+    thorns: (run.relics.includes('thorn-coral') ? 3 : 0) + (run.hero === 'warden' ? 2 : 0),
     strength: 0,
     weak: 0,
     powers: [],
@@ -61,11 +64,16 @@ export function createBattle(run, enemyIds, kind) {
   if (run.relics.includes('iron-anchor')) {
     for (const e of battle.enemies) e.weak += 1;
   }
-  if (run.relics.includes('bottled-storm')) {
-    const slot = run.potions.findIndex((p) => !p);
-    if (slot >= 0) run.potions[slot] = rng.pick(['heal', 'blast', 'energy', 'shield']);
+  if (run.relics.includes('rusty-bell')) {
+    for (const e of battle.enemies) e.vuln += 1;
   }
-  drawCards(run, battle, HAND_SIZE + (run.relics.includes('tide-pearl') ? 1 : 0));
+  if (run.relics.includes('drowned-crown') && kind !== 'battle') battle.strength += 2;
+  if (run.relics.includes('deep-pearl')) battle.energy += 1;
+  if (run.relics.includes('bottled-storm') || run.relics.includes('bottled-gale')) {
+    const slot = run.potions.findIndex((p) => !p);
+    if (slot >= 0) run.potions[slot] = rng.pick(['heal', 'blast', 'energy', 'shield', 'thorn', 'vuln', 'soak', 'focus', 'rage']);
+  }
+  drawCards(run, battle, HAND_SIZE + (run.relics.includes('tide-pearl') ? 1 : 0) + (run.hero === 'diver' ? 1 : 0));
   battle.targetUid = battle.enemies[0]?.uid ?? null;
   logLine(battle, kind === 'boss'
     ? 'The lamp room. She is already looking at you.'
@@ -103,6 +111,13 @@ function damageEnemy(run, battle, enemy, raw, source) {
   enemy.block -= blocked;
   enemy.hp -= dmg - blocked;
   floater(battle, enemy.uid, `-${dmg - blocked}`, dmg - blocked >= 18 ? 'crit' : 'hit');
+  if (enemy.tier === 'boss' && enemy.hp > 0 && enemy.hp <= enemy.maxHp / 2 && !enemy.phase2) {
+    enemy.phase2 = true;
+    enemy.strength += 3;
+    enemy.intentIdx = 2; // next: charge, then the 26-damage strike
+    logLine(battle, 'PHASE 2 — the Mother of the Drowned Light SCREAMS! +3 Strength!');
+    floater(battle, enemy.uid, 'PHASE 2!', 'crit');
+  }
   if (enemy.hp <= 0) {
     logLine(battle, `${enemy.name} sinks beneath the stairwell water.`);
     floater(battle, enemy.uid, 'SUNK!', 'crit');
@@ -136,12 +151,16 @@ function checkWin(run, battle) {
     if (run.relics.includes('coral-heart')) {
       run.hp = Math.min(run.maxHp, run.hp + 4);
     }
+    if (run.relics.includes('salt-heart')) {
+      run.hp = Math.min(run.maxHp, run.hp + 6);
+    }
   }
 }
 
 export function cardCost(run, battle, entry) {
   const card = resolveCard(entry);
   if (run.relics.includes('echo-shell') && (battle.cardsThisBattle + 1) % 5 === 0) return 0;
+  if (run.relics.includes('echo-conch') && (battle.cardsThisBattle + 1) % 4 === 0) return 0;
   return card.cost;
 }
 
@@ -164,7 +183,7 @@ export function playCard(run, battle, handIndex) {
     for (const target of targets) {
       for (let h = 0; h < hits; h++) {
         if (target.hp <= 0) break;
-        let dmg = fx.dmg + battle.strength + (run.relics.includes('kraken-tooth') ? 2 : 0);
+        let dmg = fx.dmg + battle.strength + (run.relics.includes('kraken-tooth') ? 2 : 0) + (run.relics.includes('leviathan-fang') ? 3 : 0);
         if (fx.soakedBonus) dmg += fx.soakedBonus * target.soaked;
         if (fx.doubleSoaked && target.soaked > 0) dmg *= 2;
         damageEnemy(run, battle, target, dmg, 'attack');
@@ -176,7 +195,12 @@ export function playCard(run, battle, handIndex) {
     if (fx.vuln) target.vuln += fx.vuln;
     if (fx.soaked) target.soaked += fx.soaked;
   }
-  if (fx.block) { battle.block += fx.block; floater(battle, 'keeper', `+${fx.block} 🛡`, 'block'); }
+  if (fx.block) {
+    const gained = fx.block + (run.relics.includes('barnacle-crown') ? 3 : 0);
+    battle.block += gained; floater(battle, 'keeper', `+${gained} 🛡`, 'block');
+  }
+  if (fx.thorns) { battle.thorns += fx.thorns; floater(battle, 'keeper', `+${fx.thorns} 🌵`, 'block'); }
+  if (fx.gold) { run.gold += fx.gold; run.stats.goldEarned += fx.gold; floater(battle, 'keeper', `+${fx.gold} 🪙`, 'heal'); }
   if (fx.heal) {
     run.hp = Math.min(run.maxHp, run.hp + fx.heal);
     floater(battle, 'keeper', `+${fx.heal} HP`, 'heal');
@@ -200,9 +224,12 @@ export function playCard(run, battle, handIndex) {
   let burst = false;
   if (battle.combo % COMBO_EVERY === 0 && livingEnemies(battle).length > 0) {
     burst = true;
-    let dmg = COMBO_DAMAGE + (run.relics.includes('storm-lantern') ? 4 : 0);
+    let dmg = COMBO_DAMAGE + (run.relics.includes('storm-lantern') ? 4 : 0)
+      + (run.relics.includes('ember-lens') ? 3 : 0) + (run.hero === 'keeper' ? 2 : 0);
     if (battle.powers.some((p) => p.fx.comboDouble)) dmg *= 2;
     for (const target of livingEnemies(battle)) damageEnemy(run, battle, target, dmg, 'combo');
+    const comboBlock = battle.powers.reduce((s, p) => s + (p.fx.comboBlock || 0), 0);
+    if (comboBlock) battle.block += comboBlock;
     drawCards(run, battle, 1);
     logLine(battle, `TIDE BURST! Combo x${battle.combo} deals ${dmg} to ALL.`);
     floater(battle, 'combo', `COMBO x${battle.combo}!`, 'combo');
@@ -221,12 +248,16 @@ export function usePotion(run, battle, slot) {
   const potion = POTION_BY_ID[id];
   run.potions[slot] = null;
   const fx = potion.fx;
-  if (fx.heal) { run.hp = Math.min(run.maxHp, run.hp + fx.heal); floater(battle, 'keeper', `+${fx.heal} HP`, 'heal'); }
-  if (fx.dmgAll) for (const e of livingEnemies(battle)) damageEnemy(run, battle, e, fx.dmgAll, 'potion');
+  const mult = run.relics.includes('lantern-oil') ? 1.5 : 1;
+  if (fx.heal) { const n = Math.round(fx.heal * mult); run.hp = Math.min(run.maxHp, run.hp + n); floater(battle, 'keeper', `+${n} HP`, 'heal'); }
+  if (fx.dmgAll) for (const e of livingEnemies(battle)) damageEnemy(run, battle, e, Math.round(fx.dmgAll * mult), 'potion');
   if (fx.energy) battle.energy += fx.energy;
   if (fx.draw) drawCards(run, battle, fx.draw);
-  if (fx.block) battle.block += fx.block;
+  if (fx.block) battle.block += Math.round(fx.block * mult);
   if (fx.strength) battle.strength += fx.strength;
+  if (fx.thorns) battle.thorns += Math.round(fx.thorns * mult);
+  if (fx.vulnAll) for (const e of livingEnemies(battle)) e.vuln += fx.vulnAll;
+  if (fx.soakedAll) for (const e of livingEnemies(battle)) e.soaked += fx.soakedAll;
   logLine(battle, `Drank ${potion.name}.`);
   checkWin(run, battle);
   return { ok: true, potion };
@@ -248,6 +279,10 @@ export function endTurn(run, battle) {
         const before = battle.block;
         const taken = damageKeeper(run, battle, dmg);
         logLine(battle, `${enemy.name} hits for ${dmg}${before > 0 ? ` (${Math.min(before, dmg)} blocked)` : ''} — you take ${taken}.`);
+        if (battle.thorns > 0 && enemy.hp > 0) {
+          damageEnemy(run, battle, enemy, battle.thorns, 'thorns');
+          logLine(battle, `Thorns bite ${enemy.name} for ${battle.thorns}.`);
+        }
         if (battle.over) return;
       }
     } else if (intent.kind === 'block') {
@@ -261,7 +296,7 @@ export function endTurn(run, battle) {
       logLine(battle, `${enemy.name} dims your lantern: Weak ${intent.n}.`);
     } else if (intent.kind === 'summon') {
       if (battle.enemies.filter((e) => e.hp > 0).length < 4) {
-        const minion = makeEnemy(run.rng.pick(['jelly', 'gull', 'crab']), run.rng, 0.8);
+        const minion = makeEnemy(run.rng.pick(['jelly', 'gull', 'crab', 'hagfish', 'starfish']), run.rng, 0.8);
         battle.enemies.push(minion);
         logLine(battle, `${enemy.name} calls a ${minion.name} from the deep!`);
       }
@@ -274,17 +309,26 @@ export function endTurn(run, battle) {
     if (enemy.vuln > 0) enemy.vuln -= 1;
     if (enemy.soaked > 0) enemy.soaked -= 1;
   }
+  checkWin(run, battle);
+  if (battle.over) return;
   // New keeper turn.
   battle.turn += 1;
   battle.combo = 0;
   battle.cardsThisTurn = 0;
   battle.block = run.relics.includes('sailcloth') ? Math.floor(battle.block / 2) : 0;
   if (battle.weak > 0) battle.weak -= 1;
-  battle.energy = battle.maxEnergy + battle.powers.reduce((s, p) => s + (p.fx.energyAura || 0), 0);
+  battle.energy = battle.maxEnergy + battle.powers.reduce((s, p) => s + (p.fx.energyAura || 0), 0)
+    + (run.relics.includes('keeper-boots') ? 1 : 0);
+  if (run.relics.includes('fog-cloak')) battle.block += 3;
+  let extraDraw = 0;
   for (const power of battle.powers) {
     if (power.fx.regen) run.hp = Math.min(run.maxHp, run.hp + power.fx.regen);
     if (power.fx.tideAura) for (const e of livingEnemies(battle)) e.soaked += power.fx.tideAura;
+    if (power.fx.blockAura) battle.block += power.fx.blockAura;
+    if (power.fx.thornsAura) battle.thorns += power.fx.thornsAura;
+    if (power.fx.strengthAura) battle.strength += power.fx.strengthAura;
+    if (power.fx.drawAura) extraDraw += power.fx.drawAura;
   }
-  drawCards(run, battle, HAND_SIZE);
+  drawCards(run, battle, HAND_SIZE + extraDraw);
   logLine(battle, `— Turn ${battle.turn} —`);
 }

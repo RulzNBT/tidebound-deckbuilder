@@ -192,3 +192,30 @@ body.scene .floater { animation: none; opacity: 1; }
 .toast { position: absolute; left: 50%; bottom: 252px; transform: translateX(-50%); z-index: 50; background: #073b4c; color: #ffd166; font-size: 20px; font-weight: 900; padding: 10px 28px; border-radius: 999px; border: 3px solid #ffd166; white-space: nowrap; }
 
 .map-node.boss-node .node-label { top: 88px; left: 50%; transform: translateX(-50%); }
+
+.hero-row { display: flex; gap: 16px; margin: 18px 0 6px; }
+.hero-card { width: 300px; background: rgba(255,248,236,.96); border: 4px solid #0b6e7e; border-radius: 20px; padding: 16px 16px 14px; cursor: pointer; box-shadow: 0 10px 0 rgba(7,59,76,.3); }
+.hero-card:hover { transform: translateY(-5px); }
+.hero-card.selected { border-color: #e4572e; background: #fff3d6; box-shadow: 0 10px 0 rgba(228,87,46,.45); }
+.hero-card .hg { font-size: 54px; }
+.hero-card h3 { font-size: 26px; margin: 4px 0; color: #073b4c; }
+.hero-card .hstats { font-weight: 900; color: #b34700; font-size: 16px; }
+.hero-card p { font-size: 16px; font-weight: 700; color: #155e6b; line-height: 1.35; margin: 8px 0; }
+.hero-card .hpassive { font-size: 15px; font-weight: 900; color: #0b6e7e; }
+.title-controls { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.title-screen { padding-top: 64px; }
+.game-title { font-size: 76px; }
+.status-chip.thorns { background: #2e7d32; color: #fff; }
+/* title fit: hero select must fit 720px with START visible */
+.title-screen { padding-top: 52px; }
+.game-title { font-size: 60px; }
+.game-subtitle { font-size: 23px; }
+.hero-row { margin: 12px 0 2px; }
+.hero-card { width: 292px; padding: 10px 14px; }
+.hero-card .hg { font-size: 38px; }
+.hero-card h3 { font-size: 23px; }
+.hero-card p { font-size: 15px; margin: 5px 0; }
+.title-controls { margin-top: 8px; }
+.title-controls .panel-btn { margin-top: 6px; padding: 9px 26px; font-size: 20px; }
+.title-screen .big-btn { margin-top: 12px; padding: 11px 46px; font-size: 27px; }
+.title-note { margin-top: 10px; font-size: 15px; }
