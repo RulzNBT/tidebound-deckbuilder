@@ -21,6 +21,7 @@ export function stageScene(name, seed) {
     run.floor = 4;
     run.hp = 54; run.gold = 132;
     run.relics = ['brass-key', 'tide-pearl'];
+    run.deck = run.deck.concat(run.deck.slice(0, 4).map((e) => ({ ...e }))); // 14 cards by floor 3
     // Mark a believable path up the first floors.
     let node = run.map.floors[0][1];
     for (let f = 0; f < 3; f++) {
@@ -38,6 +39,7 @@ export function stageScene(name, seed) {
     run.screen = 'reward';
     run.floor = 7; run.hp = 47; run.gold = 96;
     run.relics = ['storm-lantern', 'coral-heart', 'echo-conch', 'fog-cloak'];
+    run.deck = run.deck.concat(run.deck.slice(0, 7).map((e) => ({ ...e }))); // 17 cards by floor 7
     run.pendingReward = buildReward(run, 'elite');
     // Guarantee a rarity spread the judge can read: rare / uncommon / common.
     run.pendingReward.cards = [
@@ -64,8 +66,8 @@ export function stageScene(name, seed) {
     { id: 'high-tide', upgraded: false }, { id: 'keepers-oath', upgraded: false },
   ];
   run.relics = ['brass-key', 'storm-lantern', 'tide-pearl', 'kraken-tooth', 'thorn-coral', 'ember-lens'];
-  run.potions = ['thorn', 'blast', 'rage'];
-  const battle = createBattle(run, ['boss', 'angler'], 'boss');
+  run.potions = ['heal', 'blast', 'energy'];
+  const battle = createBattle(run, ['boss'], 'boss');
   run.battle = battle;
   run.screen = 'battle';
   const boss = battle.enemies[0];
@@ -86,11 +88,11 @@ export function stageScene(name, seed) {
   ];
   battle.energy = 3;
   battle.drawPile = [
-    { id: 'eclipse-lantern', upgraded: false },
-    { id: 'coral-spikes', upgraded: true },
-    { id: 'pressure-jet', upgraded: false },
+    { id: 'leviathan-bite', upgraded: false },
+    { id: 'barnacle-armor', upgraded: false },
+    { id: 'beacon-beam', upgraded: false },
     { id: 'kraken-grip', upgraded: true },
-    { id: 'storm-crown', upgraded: false },
+    { id: 'whirlpool', upgraded: false },
   ];
   playCard(run, battle, 0); // Tide Slap+ (0 energy)
   playCard(run, battle, 0); // Gull Strike+ (0, draws)
@@ -104,7 +106,7 @@ export function stageScene(name, seed) {
   battle.energy = 3;
   battle.drawPile = run.deck.slice(0, 7).map((e) => ({ ...e }));
   battle.discardPile = run.deck.slice(7, 13).map((e) => ({ ...e }));
-  battle.floaters = battle.floaters.filter((f) => f.cls === 'combo').slice(-1);
+  battle.floaters = [{ text: '-27', cls: 'crit', where: 'enemy', enemyIdx: 0 }];
   battle.log = [
     'Turn 4 — the Mother of the Drowned Light rears up!',
     'PHASE 2! She screams — +3 Strength. TIDE BURST! Combo x3!',
