@@ -54,7 +54,7 @@ export function statusChipsHtml(unit, isKeeper = false) {
   if (unit.vuln > 0) chips.push(`<span class="status-chip vuln">🎯 Vulnerable ${unit.vuln}</span>`);
   if (unit.soaked > 0) chips.push(`<span class="status-chip soaked">💧 Soaked ${unit.soaked}</span>`);
   if (isKeeper && unit.powers) {
-    for (const p of unit.powers) chips.push(`<span class="status-chip power">${p.glyph} POWER: ${p.name}</span>`);
+    for (const p of unit.powers) chips.push(`<span class="status-chip power">${p.glyph} ${p.name} POWER</span>`);
   }
   return `<div class="status-row">${chips.join('')}</div>`;
 }

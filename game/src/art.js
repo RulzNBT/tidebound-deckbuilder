@@ -15,8 +15,8 @@ export function backdropSvg() {
       <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff7cc"/><stop offset="1" stop-color="#fff7cc" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="1280" height="720" fill="url(#sky)"/>
-    <circle cx="1080" cy="105" r="190" fill="url(#sunGlow)"/>
-    <circle cx="1080" cy="105" r="52" fill="#ffdf6b" stroke="#ffb703" stroke-width="6"/>
+    <circle cx="1196" cy="72" r="150" fill="url(#sunGlow)"/>
+    <circle cx="1196" cy="72" r="40" fill="#ffdf6b" stroke="#ffb703" stroke-width="6"/>
     <g opacity="0.85" fill="#ffffff">
       <ellipse cx="240" cy="90" rx="120" ry="26"/><ellipse cx="330" cy="72" rx="80" ry="22"/>
       <ellipse cx="760" cy="64" rx="100" ry="20"/><ellipse cx="840" cy="50" rx="64" ry="16"/>

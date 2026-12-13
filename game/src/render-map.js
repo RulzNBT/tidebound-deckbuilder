@@ -24,7 +24,7 @@ export function mapHtml(run) {
       for (const nextId of node.next) {
         const b = nodePos(map, map.byId[nextId]);
         const hot = node.id === run.currentNodeId || (!run.currentNodeId && node.floor === 1);
-        edges += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hot ? '#e4572e' : 'rgba(7,59,76,.45)'}" stroke-width="${hot ? 5 : 3}" stroke-dasharray="7 6"/>`;
+        edges += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${hot ? '#e4572e' : 'rgba(7,59,76,.6)'}" stroke-width="${hot ? 6 : 4}" stroke-dasharray="7 6"/>`;
       }
     }
   }

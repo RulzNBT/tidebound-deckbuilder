@@ -17,7 +17,7 @@ export function titleHtml(run) {
   return `
   <div class="screen title-screen">
     <div class="game-title">TIDEBOUND</div>
-    <div class="game-subtitle">🌊 Sunken-lighthouse deckbuilder — 80 cards · 30 foes · 30 relics 🏮</div>
+    <div class="game-subtitle">🌊 Sunken-lighthouse deckbuilder — 80 cards · 30 foes · 30 relics · 12 events 🏮</div>
     <div class="hero-row">${heroes}</div>
     <div class="title-controls">
       <button class="panel-btn" data-action="asc-cycle">⬆ ASCENSION ${run.ascension || 0}/5 ${run.ascension ? `(foes +${run.ascension * 8}% HP, gold +${run.ascension * 10}%)` : '(tap to raise)'}</button>

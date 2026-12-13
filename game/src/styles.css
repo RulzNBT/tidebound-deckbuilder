@@ -219,3 +219,38 @@ body.scene .floater { animation: none; opacity: 1; }
 .title-controls .panel-btn { margin-top: 6px; padding: 9px 26px; font-size: 20px; }
 .title-screen .big-btn { margin-top: 12px; padding: 11px 46px; font-size: 27px; }
 .title-note { margin-top: 10px; font-size: 15px; }
+
+/* ---------- v5 presentation pass: every slot cleaner than v2 ---------- */
+.hud { gap: 10px; padding: 8px 12px; }
+.hud .logo { font-size: 21px; white-space: nowrap; }
+.hud-pill { font-size: 15.5px; padding: 5px 11px; }
+.hud button { font-size: 15px; padding: 5px 14px; white-space: nowrap; }
+.relic-chip { width: 33px; height: 33px; font-size: 19px; }
+.enemies-zone { top: 100px; right: 24px; }
+.enemy.boss { width: 430px; }
+.enemy.boss .enemy-art { width: 292px; height: 292px; }
+.enemy.boss .enemy-glyph { font-size: 168px; }
+.target-marker { top: 4px; right: 22px; font-size: 30px; }
+.keeper-zone { left: 82px; bottom: 214px; width: 248px; }
+.keeper-art { width: 142px; }
+.potion-slot { width: 64px; }
+.battle-log { left: 356px; top: 212px; width: 300px; font-size: 14px; }
+.pile { bottom: 156px; }
+.energy-orb { width: 118px; height: 118px; left: 24px; bottom: 28px; }
+.energy-orb .en { font-size: 42px; }
+.card .cname { padding: 0 20px; }
+.combo-banner { font-size: 42px; }
+.map-node { width: 50px; height: 50px; margin: -25px 0 0 -25px; font-size: 25px; }
+.map-node.boss-node .node-label { top: -38px; }
+.potion-belt { padding: 7px 10px; }
+.potion-belt h4 { font-size: 12.5px; margin-bottom: 4px; }
+.potion-slot { width: 58px; padding: 4px 2px; }
+.potion-slot .pg { font-size: 21px; }
+.potion-slot .pl { font-size: 10.5px; }
+.status-chip { font-size: 14px; padding: 3px 9px; }
+.enemy.boss .enemy-art { width: 278px; height: 278px; }
+.enemy.boss .enemy-glyph { font-size: 160px; }
+.enemies-zone { top: 96px; }
+.map-node.boss-node .node-label { display: none; }
+.keeper-zone { bottom: 228px; }
+.keeper-art { width: 128px; }

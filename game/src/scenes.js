@@ -13,6 +13,7 @@ export function stageScene(name, seed) {
     run.screen = 'title';
     run.hero = 'diver';
     run.ascension = 2;
+    run.hp = 62; run.maxHp = 62; run.gold = 90; // HUD matches the selected Diver card
     run.hasSave = true;
     return run;
   }
